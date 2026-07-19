@@ -1,0 +1,40 @@
+#include<stdio.h>
+#include<stdlib.h>
+#include<ctype.h>
+int main()
+{
+   char *str;
+   int size,vowel=0,consonants=0;
+   char*p;
+   printf("Enter maximum number of elements of string:");
+   scanf("%d",&size);
+   str=(char*)malloc(size*sizeof(char));
+   if(str==NULL)
+   {
+      printf("Memory allocation failed.\n");
+      exit(0);
+   }
+   printf("Enter a string:");
+   getchar();
+   fgets(str,size,stdin);
+   p=str;
+   while(*p!='\0')
+   {
+      if(isalpha(*p))
+      {
+         if(*p=='a'||*p=='e'||*p=='i'||*p=='o'||*p=='u'||*p=='A'||*p=='E'||*p=='I'||*p=='O'||*p=='U')
+         {
+            vowel++;
+         }
+         else
+         {
+            consonants++;
+         }
+      }
+      p++;
+   }
+         printf("vowel=%d\n",vowel);
+         printf("consonants=%d\n",consonants);
+         free(str);
+         return 0;
+   }
